@@ -4,5 +4,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: echo "Checking ${{ github.event.pull_request.title }}"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: echo "Checking $PR_TITLE"
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
